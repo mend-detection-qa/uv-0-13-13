@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-04T15:38:31Z",
+  "packages": {
+    "certifi": {
+      "dependencies": [],
+      "group": "main",
+      "marker": null,
+      "source": "registry",
+      "source_detail": {
+        "index_url": "https://pypi.org/simple",
+        "proxy_note": "resolved via pypi-mirror proxy (proxy-for = https://pypi.org/simple)"
+      },
+      "version": "2024.12.14"
+    },
+    "charset-normalizer": {
+      "dependencies": [],
+      "group": "main",
+      "marker": null,
+      "source": "registry",
+      "source_detail": {
+        "index_url": "https://pypi.org/simple",
+        "lockfile_note": "uv.lock contains wheel-variants section for this package; Mend resolver ignores it",
+        "proxy_note": "resolved via pypi-mirror proxy (proxy-for = https://pypi.org/simple)"
+      },
+      "version": "3.4.0"
+    },
+    "idna": {
+      "dependencies": [],
+      "group": "main",
+      "marker": null,
+      "source": "registry",
+      "source_detail": {
+        "index_url": "https://pypi.org/simple",
+        "proxy_note": "resolved via pypi-mirror proxy (proxy-for = https://pypi.org/simple)"
+      },
+      "version": "3.7"
+    },
+    "requests": {
+      "dependencies": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ],
+      "group": "main",
+      "marker": null,
+      "source": "registry",
+      "source_detail": {
+        "index_url": "https://pypi.org/simple",
+        "proxy_note": "resolved via pypi-mirror proxy (proxy-for = https://pypi.org/simple)"
+      },
+      "version": "2.32.3"
+    },
+    "urllib3": {
+      "dependencies": [],
+      "group": "main",
+      "marker": null,
+      "source": "registry",
+      "source_detail": {
+        "index_url": "https://pypi.org/simple",
+        "proxy_note": "resolved via pypi-mirror proxy (proxy-for = https://pypi.org/simple)"
+      },
+      "version": "2.2.3"
+    }
+  },
+  "pm": "uv",
+  "pm_version_tested": "0.13.13",
+  "pm_version_under_test": "0.13.13",
+  "project_metadata": {
+    "groups": [
+      "main"
+    ],
+    "python_constraint": ">=3.11"
+  },
+  "root": {
+    "dependencies": [
+      "requests",
+      "urllib3"
+    ],
+    "name": "lockfile-format-registry-source-probe",
+    "version": "0.1.0"
+  },
+  "schema_version": "1.2",
+  "source_file": "uv.lock",
+  "warnings": [
+    "uv 0.13.13 preview: lock-without-metadata mode active — full package metadata (description, classifiers, etc.) not stored in uv.lock; Mend resolver unaffected (uses pip-based resolution, not lockfile parsing)",
+    "uv 0.13.13 preview: charset-normalizer 3.4.0 has wheel-variants section in uv.lock; Mend resolver does not parse wheel-variants — section is ignored, package correctly detected",
+    "proxy-for feature: pypi-mirror index (https://my-pypi-mirror.example.com/simple) declares proxy-for = https://pypi.org/simple; Mend pip resolver ignores [[tool.uv.index]] and uses its own index configuration — all packages attributed to registry source against PyPI",
+    "env-var index URL: private-index url = ${MY_PRIVATE_INDEX_URL} will not be expanded at scan time; Mend will skip this index and fall back to PyPI — no packages are expected from this index in the probe",
+    "PEP 832 redirect handling: exploratory probe target — static probe cannot verify runtime redirect behavior; downstream live-scan testing required"
+  ]
+}
