@@ -1,0 +1,90 @@
+version = 1
+requires-python = ">=3.11"
+
+# lock-without-metadata = true
+# ^ uv 0.13.13 preview: package metadata (description, author, classifiers,
+# homepage, etc.) is NOT embedded in this lockfile.  Only name, version,
+# source, hashes, wheel URLs, and dependency edges are stored.
+# This reduces lockfile size while preserving full reproducibility for
+# dependency resolution.  The flag is a top-level marker that uv injects
+# when invoked with --lock-without-metadata (preview).
+
+[[package]]
+name = "certifi"
+version = "2024.12.14"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/certifi-2024.12.14.tar.gz", hash = "sha256:b650d30f370c2b724812bee08008be0c4163b163ddaec3f2546c1caf65f191db", size = 164674 }
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/certifi-2024.12.14-py3-none-any.whl", hash = "sha256:1275f7a45be9464efc1173084eaa30f866fe2e47d389406136d332ed4967ec5c", size = 164639 },
+]
+
+[[package]]
+name = "charset-normalizer"
+version = "3.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/charset_normalizer-3.4.0.tar.gz", hash = "sha256:223217c3d4f82c3ac5e29032b3f1c2eb0fb591b72161f86d93f5719079dae93e", size = 141624 }
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/charset_normalizer-3.4.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:8924d89a60f0dbab6b97a25b04c2e09f6dc7a0754d4a6abb44c0e38f26a0f700", size = 142586 },
+  { url = "https://files.pythonhosted.org/packages/charset_normalizer-3.4.0-cp311-cp311-win_amd64.whl", hash = "sha256:fe9f97feb71aa9896b81973a7bbada8c49501dc73e58a10fcef6663af95e5079e", size = 100273 },
+  { url = "https://files.pythonhosted.org/packages/charset_normalizer-3.4.0-py3-none-any.whl", hash = "sha256:fe9f97feb71aa9896b81973a7bbada8c49501dc73e58a10fcef6663af95e6b22e", size = 49446 },
+]
+# wheel-variants — uv 0.13.13 preview lockfile schema.
+# Each entry maps a set of wheel compatibility tags to the platform-specific
+# variant selection criteria (extras or conditional requirements) used to
+# pick that wheel during installation.  For charset-normalizer, the C
+# extension wheel is preferred on CPython; the pure-Python fallback wheel
+# is selected otherwise.  Mend probe target: does the resolver ignore
+# wheel-variants (expected) or misparse the section and drop the package?
+wheel-variants = [
+  { tags = ["cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64"], requires = [] },
+  { tags = ["cp311-cp311-win_amd64"], requires = [] },
+  { tags = ["py3-none-any"], requires = [] },
+]
+
+[[package]]
+name = "idna"
+version = "3.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/idna-3.7.tar.gz", hash = "sha256:028ff3aadf0609c1fd278d272a07d4e78c33bc6a63b533b5a7cd8b6aacd0abe1", size = 189575 }
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/idna-3.7-py3-none-any.whl", hash = "sha256:82fee1fc78add43ec9e9554b4fc8c43c9fa5aba97b87f5b08f39bf53c1800f80", size = 66654 },
+]
+
+[[package]]
+name = "lockfile-format-registry-source-probe"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+  { name = "requests" },
+  { name = "urllib3" },
+]
+
+[package.metadata]
+requires-dist = [
+  { name = "requests", specifier = ">=2.31.0" },
+  { name = "urllib3", specifier = ">=2.2.1" },
+]
+
+[[package]]
+name = "requests"
+version = "2.32.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+  { name = "certifi" },
+  { name = "charset-normalizer" },
+  { name = "idna" },
+  { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9f9cbbc7b8b65bcebb6b4a68a4b4f2c5b4bfff4302", size = 131711 }
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6", size = 64928 },
+]
+
+[[package]]
+name = "urllib3"
+version = "2.2.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/urllib3-2.2.3.tar.gz", hash = "sha256:e7d814a81dad81e6caf2ec9fdedb284ecc9c73076b62654547cc64ccdcae26e9", size = 300677 }
+wheels = [
+  { url = "https://files.pythonhosted.org/packages/urllib3-2.2.3-py3-none-any.whl", hash = "sha256:ca899ca043dbf08df6cb1de1b2994f1ba4a4ce37a7ddaf37a1be50e2e0e2cbc1", size = 126338 },
+]
