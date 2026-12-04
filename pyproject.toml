@@ -1,0 +1,37 @@
+[project]
+name = "lockfile-format-registry-source-probe"
+version = "0.1.0"
+description = "Test probe: uv 0.13.13 lockfile-format and registry-source features"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.31.0",
+  "urllib3>=2.2.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# --- uv-specific configuration -------------------------------------------
+[tool.uv]
+# Enable preview features required for lock-without-metadata and
+# wheel-variants lockfile schema changes (uv 0.13.13+).
+preview = true
+
+# Registry source: proxy-for declaration.
+# "pypi-mirror" is registered as a proxy/mirror for PyPI.
+# Mend probe target: does the resolver honour proxy-for and attribute
+# packages to the canonical upstream (pypi.org) rather than the mirror URL?
+[[tool.uv.index]]
+name = "pypi-mirror"
+url = "https://my-pypi-mirror.example.com/simple"
+proxy-for = "https://pypi.org/simple"
+default = true
+
+# Registry source: env-var-driven index URL.
+# Mend probe target: at scan time the env var is not set → Mend's resolver
+# will see a literal "${MY_PRIVATE_INDEX_URL}" string rather than a real URL.
+# This exercises the proxy index environment variable expansion path.
+[[tool.uv.index]]
+name = "private-index"
+url = "${MY_PRIVATE_INDEX_URL}"
